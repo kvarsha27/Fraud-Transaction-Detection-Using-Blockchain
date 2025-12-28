@@ -1,0 +1,156 @@
+-- MySQL Administrator dump 1.4
+--
+-- ------------------------------------------------------
+-- Server version	5.7.19
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8 */;
+
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+
+
+--
+-- Create schema atm
+--
+
+CREATE DATABASE /*!32312 IF NOT EXISTS*/ atm;
+USE atm;
+
+--
+-- Table structure for table `atm`.`admin`
+--
+
+DROP TABLE IF EXISTS `admin`;
+CREATE TABLE `admin` (
+  `username` varchar(50) DEFAULT NULL,
+  `password` varchar(50) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Dumping data for table `atm`.`admin`
+--
+
+/*!40000 ALTER TABLE `admin` DISABLE KEYS */;
+INSERT INTO `admin` (`username`,`password`) VALUES 
+ ('admin','password');
+/*!40000 ALTER TABLE `admin` ENABLE KEYS */;
+
+
+--
+-- Table structure for table `atm`.`atm_machine`
+--
+
+DROP TABLE IF EXISTS `atm_machine`;
+CREATE TABLE `atm_machine` (
+  `atm_id` int(11) DEFAULT NULL,
+  `bank_id` varchar(50) DEFAULT NULL,
+  `atm_name` varchar(50) DEFAULT NULL,
+  `atm_branch` varchar(50) DEFAULT NULL,
+  `address` varchar(50) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Dumping data for table `atm`.`atm_machine`
+--
+
+/*!40000 ALTER TABLE `atm_machine` DISABLE KEYS */;
+/*!40000 ALTER TABLE `atm_machine` ENABLE KEYS */;
+
+
+--
+-- Table structure for table `atm`.`bank`
+--
+
+DROP TABLE IF EXISTS `bank`;
+CREATE TABLE `bank` (
+  `bank_id` int(11) DEFAULT NULL,
+  `name` varchar(50) DEFAULT NULL,
+  `address` varchar(50) DEFAULT NULL,
+  `ifsc` varchar(50) DEFAULT NULL,
+  `phone` varchar(50) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Dumping data for table `atm`.`bank`
+--
+
+/*!40000 ALTER TABLE `bank` DISABLE KEYS */;
+/*!40000 ALTER TABLE `bank` ENABLE KEYS */;
+
+
+--
+-- Table structure for table `atm`.`card`
+--
+
+DROP TABLE IF EXISTS `card`;
+CREATE TABLE `card` (
+  `acc_no` varchar(50) DEFAULT NULL,
+  `name` varchar(50) DEFAULT NULL,
+  `address` varchar(50) DEFAULT NULL,
+  `phone` varchar(50) DEFAULT NULL,
+  `card_no` varchar(50) DEFAULT NULL,
+  `card_type` varchar(50) DEFAULT NULL,
+  `balance` varchar(50) DEFAULT NULL,
+  `expiredate` varchar(50) DEFAULT NULL,
+  `pin` varchar(50) DEFAULT NULL,
+  UNIQUE KEY `card_no` (`card_no`),
+  UNIQUE KEY `acc_no` (`acc_no`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Dumping data for table `atm`.`card`
+--
+
+/*!40000 ALTER TABLE `card` DISABLE KEYS */;
+INSERT INTO `card` (`acc_no`,`name`,`address`,`phone`,`card_no`,`card_type`,`balance`,`expiredate`,`pin`) VALUES 
+ ('12312345678905678','Ramesh','shimoga','8999399339','192772700220332','Saving','2200','2023-01-18','2233');
+/*!40000 ALTER TABLE `card` ENABLE KEYS */;
+
+
+--
+-- Table structure for table `atm`.`transaction`
+--
+
+DROP TABLE IF EXISTS `transaction`;
+CREATE TABLE `transaction` (
+  `card_no` varchar(50) DEFAULT NULL,
+  `withdraw_Amount` varchar(50) DEFAULT NULL,
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `transaction_type` varchar(50) DEFAULT NULL,
+  `date` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY `id` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=latin1;
+
+--
+-- Dumping data for table `atm`.`transaction`
+--
+
+/*!40000 ALTER TABLE `transaction` DISABLE KEYS */;
+INSERT INTO `transaction` (`card_no`,`withdraw_Amount`,`id`,`transaction_type`,`date`) VALUES 
+ ('123451234512345','200',1,'Saving','2023-01-18 23:12:08'),
+ ('192772700220332','200',2,'Saving','2023-01-18 23:14:54'),
+ ('192772700220332','300',3,'Saving','2023-01-18 23:16:02'),
+ ('192772700220332','100',4,'Saving','2023-01-18 23:17:38'),
+ ('192772700220332','100',5,'Saving','2023-01-18 23:19:11'),
+ ('192772700220332','100',6,'Saving','2023-01-18 23:20:02'),
+ ('192772700220332','100',7,'Saving','2023-01-18 23:21:46'),
+ ('192772700220332','200',8,'Saving','2023-01-18 23:21:53'),
+ ('192772700220332','100',9,'Saving','2023-01-18 23:22:15'),
+ ('192772700220332','100',10,'Saving','2023-01-18 23:23:27'),
+ ('123451234512345','200',11,'Saving','2023-01-18 23:27:09'),
+ ('123451234512345','500',12,'Saving','2023-01-19 11:31:11'),
+ ('123451234512345','100',13,'Saving','2023-01-20 13:18:41');
+/*!40000 ALTER TABLE `transaction` ENABLE KEYS */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
